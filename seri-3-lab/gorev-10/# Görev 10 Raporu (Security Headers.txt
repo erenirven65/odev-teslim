@@ -1,0 +1,6 @@
+# Görev 10 Raporu (Security Headers)
+1. **Zafiyetin/Konunun Tanımı**: Eksik HTTP güvenlik başlıklarının bilgi sızıntısına ve Clickjacking gibi ataklara yol açması.
+2. **Zafiyetli Kod**: Express'in varsayılan ayarlarında X-Powered-By bilgisini sızdıran hali.
+3. **Çözüm Yöntemi**: Helmet kütüphanesini middleware olarak kullanarak standart güvenlik başlıklarını (HSTS, X-Frame-Options vb.) eklemek.
+4. **Güvenli Kod**: `const helmet = require('helmet'); app.use(helmet());` kullanımı.
+5. **Test ve Doğrulama**: Tarayıcının ağ sekmesinde response header'larına bakıldığında X-Frame-Options gibi koruma başlıklarının geldiği görülür.

@@ -1,0 +1,6 @@
+# Görev 8 Raporu (Insecure File Upload)
+1. **Zafiyetin/Konunun Tanımı**: Sunucuya zararlı dosya (.php, .exe vb.) yüklenerek sistemin ele geçirilmesi.
+2. **Zafiyetli Kod**: Uzantı veya MIME tipi kontrolü yapmadan dosyayı sunucuya kaydetmek.
+3. **Çözüm Yöntemi**: Multer kütüphanesinde MIME Type ve dosya uzantısı kontrolü sağlayan filtreler (fileFilter) yazmak.
+4. **Güvenli Kod**: `fileFilter` içerisinde `file.mimetype === 'image/png'` kontrolü yapmak.
+5. **Test ve Doğrulama**: Sisteme .php uzantılı bir webshell yüklenmek istendiğinde sistem hata fırlatır ve kaydetmez.

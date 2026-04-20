@@ -1,0 +1,6 @@
+# Görev 2 Raporu (SQL Injection)
+1. **Zafiyetin/Konunun Tanımı**: SQL Injection (SQLi), saldırganın girdi alanları üzerinden veritabanı sorgularına müdahale etmesidir.
+2. **Zafiyetli Kod**: String birleştirme ile sorgu oluşturmak: ``SELECT * FROM users WHERE user='${user}'``
+3. **Çözüm Yöntemi**: Parameterized Queries (Parametreli Sorgular) kullanılarak girdilerin komut olarak algılanmasını engellemek.
+4. **Güvenli Kod**: `db.get('SELECT * FROM users WHERE user=?', [user]);` şeklinde array kullanmak.
+5. **Test ve Doğrulama**: `' OR '1'='1` payload'ı zafiyetli kodda girişi sağlarken güvenli kodda engellenir.

@@ -1,0 +1,6 @@
+# Görev 6 Raporu (Command Injection)
+1. **Zafiyetin/Konunun Tanımı**: Kullanıcıdan alınan girdinin doğrudan işletim sistemi komutlarına dahil edilmesi.
+2. **Zafiyetli Kod**: `child_process.exec("ping " + req.query.ip);`
+3. **Çözüm Yöntemi**: `exec` yerine `execFile` kullanarak argümanların komut gibi yorumlanmasını engellemek ve girdileri filtrelemek.
+4. **Güvenli Kod**: `child_process.execFile("ping", [req.query.ip]);`
+5. **Test ve Doğrulama**: `; rm -rf /` payload'ı argüman sayıldığı için çalışmaz ve engellenir.

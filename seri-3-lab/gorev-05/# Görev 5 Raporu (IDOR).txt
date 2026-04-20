@@ -1,0 +1,6 @@
+# Görev 5 Raporu (IDOR)
+1. **Zafiyetin/Konunun Tanımı**: Insecure Direct Object Reference (IDOR), URL'deki ID değeri değiştirilerek başkasına ait verilere erişilmesidir.
+2. **Zafiyetli Kod**: `SELECT * FROM invoices WHERE id = req.params.id`
+3. **Çözüm Yöntemi**: Erişilmek istenen verinin, o an oturum açmış kullanıcının ID'sine ait olup olmadığını (Sahiplik) kontrol etmek.
+4. **Güvenli Kod**: `SELECT * FROM invoices WHERE id = req.params.id AND user_id = req.session.userId`
+5. **Test ve Doğrulama**: Kullanıcı URL'den 5 yerine 6 yazdığında veri getirilmez, yetkisiz erişim hatası döner.

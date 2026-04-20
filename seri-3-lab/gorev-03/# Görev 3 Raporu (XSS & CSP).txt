@@ -1,0 +1,6 @@
+# Görev 3 Raporu (XSS & CSP)
+1. **Zafiyetin/Konunun Tanımı**: Cross-Site Scripting (XSS), kullanıcı girdisinin sayfada izinsiz JavaScript çalıştıracak şekilde yansıtılmasıdır.
+2. **Zafiyetli Kod**: Girdiyi doğrudan HTML içine basmak: `res.send("<h1>" + req.query.name + "</h1>");`
+3. **Çözüm Yöntemi**: Girdileri HTML Entity olarak encode etmek ve CSP (Content Security Policy) başlığı eklemek.
+4. **Güvenli Kod**: `.replace(/</g, "&lt;")` kullanımı ve Helmet ile CSP ayarı.
+5. **Test ve Doğrulama**: `<script>alert(1)</script>` payload'ı güvenli sayfada zararsız metne dönüşür.

@@ -1,0 +1,86 @@
+package main
+
+import (
+	"crypto/tls"
+	"net"
+	"net/http"
+	"strings"
+	"time"
+	"github.com/gin-gonic/gin"
+)
+
+// KRİTİK: SSRF Guard - Internal IP'leri Engelleme Fonksiyonu
+func isInternalIP(ip net.IP) bool {
+	if ip == nil { return true }
+	return ip.IsPrivate() || ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast()
+}
+
+func main() {
+	r := gin.Default()
+
+    // Basit CORS Ayarı
+	r.Use(func(c *gin.Context) {
+		c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
+		c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
+		c.Writer.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+		if c.Request.Method == "OPTIONS" { c.AbortWithStatus(204); return }
+		c.Next()
+	})
+
+	r.POST("/scan", func(c *gin.Context) {
+		var req struct { Target string `json:"target"` }
+		if err := c.ShouldBindJSON(&req); err != nil { c.JSON(400, gin.H{"error": "Geçersiz istek"}); return }
+
+		host := strings.Replace(strings.Replace(req.Target, "http://", "", 1), "https://", "", 1)
+		host = strings.Split(host, "/")[0]
+
+		ips, err := net.LookupIP(host)
+		if err != nil || len(ips) == 0 { c.JSON(400, gin.H{"error": "IP çözümlenemedi"}); return }
+
+        // SSRF GUARD KONTROLÜ
+		if isInternalIP(ips[0]) {
+			c.JSON(403, gin.H{"error": "SSRF Guard: İç ağ (Internal IP) adreslerini taramak yasaktır!"})
+			return
+		}
+
+		// 1. Port Scanner
+		ports := []string{"80", "443", "8080", "8443", "22"}
+		var openPorts []string
+		for _, p := range ports {
+			conn, err := net.DialTimeout("tcp", host+":"+p, 1*time.Second)
+			if err == nil {
+				openPorts = append(openPorts, p)
+				conn.Close()
+			}
+		}
+
+		// 2. Headers & 4. SQLi/XSS Fuzzer
+		headersReport := make(map[string]string)
+		fuzzerResult := "Zafiyet tespit edilmedi (Simülasyon)."
+		
+		client := &http.Client{Timeout: 3 * time.Second}
+		resp, err := client.Get("http://" + host + "/?id=1%27") // Payload simülasyonu
+		if err == nil {
+			defer resp.Body.Close()
+			for _, h := range []string{"X-Frame-Options", "Content-Security-Policy", "Strict-Transport-Security"} {
+				if resp.Header.Get(h) != "" { headersReport[h] = "Bulundu" } else { headersReport[h] = "Eksik" }
+			}
+			if resp.StatusCode >= 500 { fuzzerResult = "HTTP 500 Alındı: Olası SQLi Zafiyeti!" }
+		}
+
+		// 3. TLS Kontrolü
+		tlsValid := false
+		tlsConn, err := tls.DialWithDialer(&net.Dialer{Timeout: 2 * time.Second}, "tcp", host+":443", &tls.Config{InsecureSkipVerify: true})
+		if err == nil {
+			tlsValid = true
+			tlsConn.Close()
+		}
+
+		c.JSON(200, gin.H{
+			"target": req.Target, "ip": ips[0].String(),
+			"openPorts": openPorts, "headers": headersReport,
+			"tls_valid": tlsValid, "fuzzer": fuzzerResult,
+		})
+	})
+	r.Run(":8080")
+}

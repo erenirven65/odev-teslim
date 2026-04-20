@@ -1,0 +1,6 @@
+# Görev 1 Raporu
+1. **Zafiyetin/Konunun Tanımı**: Temel web sunucusu kurulumu ve routing mantığının kavranması.
+2. **Zafiyetli Kod**: (Bu görevde zafiyetli kod yoktur, temel kurulumdur.)
+3. **Çözüm Yöntemi**: Express.js framework'ü kullanılarak temel HTTP sunucusu ayağa kaldırılması.
+4. **Güvenli Kod**: `app.get('/', (req, res) => res.send('OK'));`
+5. **Test ve Doğrulama**: Sunucu 3001 portunda çalıştırılır ve tarayıcıdan girildiğinde yanıt alınır.

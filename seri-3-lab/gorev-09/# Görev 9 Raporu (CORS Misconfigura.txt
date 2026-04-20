@@ -1,0 +1,6 @@
+# Görev 9 Raporu (CORS Misconfiguration)
+1. **Zafiyetin/Konunun Tanımı**: Yanlış yapılandırılmış CORS başlıklarının tüm kaynaklara (origin) okuma izni vermesi.
+2. **Zafiyetli Kod**: `Access-Control-Allow-Origin: *` şeklinde joker karakter kullanılması.
+3. **Çözüm Yöntemi**: Sadece yetkili ve güvenilir alan adlarına (origin) izin verecek şekilde CORS yapılandırması sağlamak.
+4. **Güvenli Kod**: `app.use(cors({ origin: 'https://guvenlisite.com' }));`
+5. **Test ve Doğrulama**: Farklı bir alan adından (örneğin saldirgan.com) atılan AJAX isteği tarayıcı tarafından reddedilir.

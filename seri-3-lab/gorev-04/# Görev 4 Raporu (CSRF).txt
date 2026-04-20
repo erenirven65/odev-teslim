@@ -1,0 +1,6 @@
+# Görev 4 Raporu (CSRF)
+1. **Zafiyetin/Konunun Tanımı**: Cross-Site Request Forgery, kullanıcının aktif oturumunu kullanarak isteği dışında işlem yaptırmaktır.
+2. **Zafiyetli Kod**: Yalnızca Session/Cookie kontrolü yapan ve ekstra token doğrulamayan form işleyicileri.
+3. **Çözüm Yöntemi**: Anti-CSRF Token mekanizması (csurf paketi) kullanarak her form için benzersiz jeton üretmek.
+4. **Güvenli Kod**: `const csrfProtection = csrf({cookie:true});` middleware'ini POST rotalarına eklemek.
+5. **Test ve Doğrulama**: _csrf tokeni olmadan dışarıdan atılan sahte bir POST isteği sunucu tarafından 403 hatasıyla reddedilir.

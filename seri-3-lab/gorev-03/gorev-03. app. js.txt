@@ -1,0 +1,17 @@
+const express = require('express');
+const helmet = require('helmet');
+const app = express();
+
+// Güvenli: CSP Header Ekleme
+app.use('/secure', helmet.contentSecurityPolicy({ directives: { defaultSrc: ["'self'"] } }));
+
+// Zafiyetli Kod (G3 XSS)
+app.get('/vulnerable', (req, res) => res.send(`<h1>Merhaba ${req.query.name}</h1>`));
+
+// Güvenli Kod (Encoding)
+app.get('/secure', (req, res) => {
+    const safeName = (req.query.name || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    res.send(`<h1>Merhaba ${safeName}</h1>`);
+});
+
+app.listen(3003, () => console.log('Port 3003'));

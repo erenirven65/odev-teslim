@@ -1,0 +1,6 @@
+# Görev 7 Raporu (Broken Authentication)
+1. **Zafiyetin/Konunun Tanımı**: Kimlik doğrulama ekranlarında sınırsız deneme hakkı (Brute Force) zafiyeti.
+2. **Zafiyetli Kod**: Herhangi bir hız sınırı olmadan doğrudan login işleminin yapılması.
+3. **Çözüm Yöntemi**: IP bazlı Rate Limiting (Hız Sınırlandırması) uygulamak.
+4. **Güvenli Kod**: `express-rate-limit` kütüphanesi ile rotalara limit middleware'i eklemek.
+5. **Test ve Doğrulama**: Aynı IP adresinden 5 defa hatalı giriş yapıldığında sistem 15 dakika boyunca HTTP 429 hatası döndürür.
